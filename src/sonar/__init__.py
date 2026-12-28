@@ -4,7 +4,7 @@ import discord
 from dotenv import load_dotenv
 
 
-class Happy(discord.Bot):
+class Sonar(discord.Bot):
     def __init__(self) -> None:
         super().__init__(intents=discord.Intents.default())
         self.add_application_command(ping)
@@ -28,4 +28,4 @@ def main() -> None:
     token = os.getenv("DISCORD_TOKEN")
     if not token:
         raise SystemExit("Set DISCORD_TOKEN before starting the bot.")
-    Happy().run(token)
+    Sonar().run(token)
