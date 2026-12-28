@@ -6,10 +6,14 @@ from dotenv import load_dotenv
 
 class Sonar(discord.Bot):
     def __init__(self) -> None:
-        super().__init__(intents=discord.Intents.default())
+        super().__init__(intents=discord.Intents.default(), auto_sync_commands=False)
         self.add_application_command(ping)
 
+    async def sync_global_commands(self) -> None:
+        await self.sync_commands(delete_existing=True)
+
     async def on_ready(self):
+        await self.sync_global_commands()
         if self.user is not None:
             print(f"Logged in as {self.user} (ID: {self.user.id})")
         else:
@@ -20,7 +24,26 @@ class Sonar(discord.Bot):
 @discord.slash_command(description="Check the bot's Discord gateway latency.")
 async def ping(ctx: discord.ApplicationContext) -> None:
     latency_ms = ctx.bot.latency * 1000
-    await ctx.respond(f"Pong! {latency_ms:.0f} ms")
+    user = ctx.bot.user
+    bot_mention = f"<@{user.id}>" if user is not None else "Sonar"
+
+    view = discord.ui.DesignerView()
+    view.add_item(
+        discord.ui.Container(
+            discord.ui.TextDisplay(
+                f"# {bot_mention} Status\n"
+                f"<:discord:1587100493958750218> Latency: `{latency_ms:.0f}ms`\n",
+            ),
+            discord.ui.Separator(divider=False),
+            discord.ui.TextDisplay(
+                "### Intergrations (1/1)\n"
+                "<:melonly:1587095561918611456> API: `Connected`\n"
+                "-# Melonly integration uses a custom API key for the server provided by the server staff.",
+            ),
+            color=16777215,
+        ),
+    )
+    await ctx.respond(view=view)
 
 
 def main() -> None:
