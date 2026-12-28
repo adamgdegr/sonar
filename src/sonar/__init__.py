@@ -29,6 +29,7 @@ class Sonar(discord.Bot):
 
     async def sync_global_commands(self) -> None:
         await self.sync_commands(delete_existing=True)
+        print("Global commands synced.")
 
     async def on_ready(self):
         await self.sync_global_commands()
