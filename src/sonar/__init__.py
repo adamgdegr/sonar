@@ -18,10 +18,13 @@ import os
 import discord
 from dotenv import load_dotenv
 
+from sonar.cogs import load_cogs
+
 
 class Sonar(discord.Bot):
     def __init__(self) -> None:
         super().__init__(intents=discord.Intents.default(), auto_sync_commands=False)
+        self.active_cogs = load_cogs(self)
         self.add_application_command(ping)
 
     async def sync_global_commands(self) -> None:
@@ -47,14 +50,20 @@ async def ping(ctx: discord.ApplicationContext) -> None:
         discord.ui.Container(
             discord.ui.TextDisplay(
                 f"# {bot_mention} Status\n"
-                f"<:discord:1587100493958750218> Latency: `{latency_ms:.0f}ms`\n",
+                f"<:Discord:1587100493958750218> Latency: `{latency_ms:.0f}ms`\n"
             ),
             discord.ui.Separator(divider=False),
             discord.ui.TextDisplay(
                 "### Intergrations (1/1)\n"
-                "<:melonly:1587095561918611456> API: `Connected`\n"
+                "<:Melonly:1587095561918611456> API: `Connected`\n"
                 "-# Melonly integration uses a custom API key for the server provided by the server staff.",
             ),
+            discord.ui.Separator(divider=False),
+            discord.ui.TextDisplay(
+                "### Active Cogs\n"
+                f"<:World:1587115494253666554> Active cogs: `{len(ctx.bot.cogs)}`\n"
+                "- `Core` cogs are always active and cannot be disabled."
+            ), 
             color=16777215,
         ),
     )
